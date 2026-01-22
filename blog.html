@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script src="js/script.js" defer></script>
     <style>
        body {
         background-color: rgb(2, 2, 33);
@@ -15,9 +16,18 @@
          background-color: rgb(43, 43, 96);
          margin: 10px;
          display: flex;
-         align-items: center; /* vertically center links and logo */
-         justify-content: center; /* center nav links horizontally */
+         align-items: left; /* vertically center links and logo */
+         justify-content: left; /* center nav links horizontally */
          gap: 15px; /* space between links */
+        }
+        .blog section{
+            display: grid;
+            place-content: center;
+            background-color: rgb(43, 43, 96);
+            width: 60%;
+            margin: auto;
+            padding: 10px;
+            border-radius: 10px;
         }
 
         nav a {
@@ -45,13 +55,11 @@ footer {
 img {
     height: 40px;
     width: 40px;
-    border-radius: 8px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
-    color: white;
-    font-size: 20px;
+object-fit: cover;
 }
     </style>
 </head>
@@ -65,12 +73,15 @@ img {
         <a href="blog.html">Blog</a>
         <a href="contact.html">Contact</a>
     </nav>
-</header>
-    <section>
+    </header>
+    <div class="blog">
+    <section >
+
         <h2>welcome to my blog</h2>
         <h4>why i choose cybersecurity?</h4>
         <p>Cyber security is more than just my career but it is my passion, since i like solving problems within the society, making digital enviroment safe from threats like malware and also building a secure system.</p>
     </section>
+    </div>
      <footer>
         <p>&copy; 2026 Eliud waryoba</p>
     </footer>

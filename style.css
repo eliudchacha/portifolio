@@ -7,13 +7,105 @@ body {
         padding: 10px;
         
        }
+       .grid section {
+        display: grid;
+        width: 50%;
+        margin: auto;
+        text-align: left;
+        background-color: rgb(43, 43, 96);
+        padding: 10px;
+        border-radius: 20px;
+        
+       }
+       /* ===== Hero Grid Wrapper ===== */
+.grid {
+    display: flex;
+    justify-content: center;
+    margin: 60px 0;
+}
+
+/* ===== Hero Section ===== */
+.grid section {
+    max-width: 900px;
+    padding: 40px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        rgb(43, 43, 96),
+        rgb(13, 13, 40)
+    );
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== Main Heading ===== */
+.grid section h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: white;
+}
+
+/* ===== Sub Heading ===== */
+.grid section h4 {
+    font-size: 18px;
+    font-weight: normal;
+    margin-bottom: 20px;
+    color: #ddd;
+}
+
+/* ===== Paragraphs ===== */
+.grid section p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #ccc;
+    margin-bottom: 12px;
+}
+
+/* ===== Links (CTA Buttons) ===== */
+.grid section a {
+    display: inline-block;
+    margin: 12px 8px 0;
+    padding: 12px 22px;
+    border-radius: 25px;
+    background-color: rgb(64, 255, 218);
+    color: rgb(2, 2, 33);
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+/* Secondary button style */
+.grid section a:nth-of-type(2),
+.grid section a:nth-of-type(3) {
+    background-color: transparent;
+    border: 2px solid rgb(64, 255, 218);
+    color: rgb(64, 255, 218);
+}
+
+/* Hover effects */
+.grid section a:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    .grid section {
+        padding: 25px;
+    }
+
+    .grid section h1 {
+        font-size: 24px;
+    }
+}
+
        nav {
          padding: 10px;
          background-color: rgb(43, 43, 96);
          margin: 10px;
          display: flex;
-         align-items: center; /* vertically center links and logo */
-         justify-content: center; /* center nav links horizontally */
+         align-items: left; /* vertically center links and logo */
+         justify-content: left; /* center nav links horizontally */
          gap: 15px; /* space between links */
         }
 
@@ -45,11 +137,8 @@ footer {
 img {
     height: 40px;
     width: 40px;
-    border-radius: 8px;
+    border-radius: 50%;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    color: white;
-    font-size: 20px;
+    align-items: left;
+    object-fit: cover;
 }

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script src="js/script.js" defer></script>
     <style>
         body {
             background-color: rgb(2, 2, 33);
@@ -15,8 +16,8 @@
     background-color: rgb(43, 43, 96);
     margin: 10px;
     display: flex;
-    align-items: center; /* vertically center links and logo */
-    justify-content: center; /* center nav links horizontally */
+    align-items: left; /* vertically center links and logo */
+    justify-content: left; /* center nav links horizontally */
     gap: 15px; /* space between links */
 }
 
@@ -28,10 +29,97 @@ nav a {
     padding: 5px 10px;
     border-radius: 4px;
 }
+.grid section{
+    display: grid;
+    grid-template-columns: auto;
+    width: 50%;
+    background-color: rgb(43, 43, 96);
+    margin:auto;
+    gap: 20px;
+    padding: 10px;
+    border-radius: 20px
+}
+/* ===== Portfolio Grid Wrapper ===== */
+.grid {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+/* ===== Portfolio Section Card ===== */
+.grid section {
+    background-color: rgb(43, 43, 96);
+    width: 100%;
+    max-width: 900px;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+.grid section h2 {
+    text-align: center;
+    color: rgb(64, 255, 218);
+    margin-bottom: 10px;
+    text-decoration: none;
+}
+
+
+.grid section > p {
+    text-align: center;
+    color: #ddd;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+
+.grid section {
+    display: grid;
+    gap: 20px;
+}
+
+.projects {
+    background-color: rgb(13, 13, 40);
+    padding: 20px;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.projects:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+
+.projects h4 {
+    margin-bottom: 8px;
+    color: white;
+    text-transform: capitalize;
+}
+
+.projects p {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ===== Responsive (Desktop → Grid) ===== */
+@media (min-width: 768px) {
+    .grid section {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+
+    .grid section h2,
+    .grid section > p {
+        grid-column: 1 / -1;
+    }
+}
+
+
 
 nav a.active {
     text-decoration: none;
-    background-color: rgb(64, 255, 218);
+    background-color: white;
     color: rgb(2, 2, 33);
 }
 footer {
@@ -45,15 +133,12 @@ footer {
 img {
     height: 40px;
     width: 40px;
-    border-radius: 8px;
+    border-radius: 50%;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    color: white;
-    font-size: 20px;
+    align-items: left;
+    justify-content: left;
+    object-fit: cover;
 }
-
 
     </style>
 </head>
@@ -62,22 +147,29 @@ img {
     <nav>
         <img src="eliud.jpeg" alt="logo">
         <a href="index.html">Home</a>
-        <a href="portifolio.html">Portfolio</a>
+       <a href="portifolio.html">Portfolio</a>
         <a href="about.html">About</a>
         <a href="blog.html">Blog</a>
         <a href="contact.html">Contact</a>
     </nav>
 </header>
+<div class="grid">
     <section >
         <h2><u>Portifolio</u></h2>
         <p>Here you can explore detailed information about my projects, different labs and experiences.</p>
-        <h4>cyber security projects</h4>
+        <div class="projects">        <h4>cyber security projects</h4>
         <p>Hand-on tryhackme,hackthebox and packet tracer labs focusing on networking ,vulnerabilities and penetration testing.</p>
+        </div>
+        <div class="projects">
         <h4>Programming projects</h4>
         <p>small projects in python, c, html, javascript and css including network script, security exercises and personal portifolio</p>
+        </div>
+        <div class="projects">
         <h4>database projects</h4>
         <p>projects involving database design, management, and security using mysql, sqlite and postgresql.</p>
+        </div>
     </section>
+</div>
      <footer>
         <p>&copy; 2026 Eliud waryoba</p>
     </footer>
