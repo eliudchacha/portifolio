@@ -1,144 +1,201 @@
+/* ===== BODY ===== */
 body {
-        background-color: rgb(2, 2, 33);
-        color: white;
-        text-align: center;
-        border: 1px rgb(10, 52, 10);
-        margin: auto;
-        padding: 10px;
-        
-       }
-       .grid section {
-        display: grid;
-        width: 50%;
-        margin: auto;
-        text-align: left;
-        background-color: rgb(43, 43, 96);
-        padding: 10px;
-        border-radius: 20px;
-        
-       }
-       /* ===== Hero Grid Wrapper ===== */
-.grid {
+    background-color: #010123;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+    background-color: #f5f5f5;
+    color: #111;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
     display: flex;
-    justify-content: center;
-    margin: 60px 0;
+    align-items: center;
+    justify-content: space-between; /* logo left, links center, toggle right */
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #2b2b60, #1a1a3f);
+    border-radius: 10px;
+    margin: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    transition: background 0.3s;
 }
 
-/* ===== Hero Section ===== */
-.grid section {
-    max-width: 900px;
-    padding: 40px;
-    text-align: center;
-    background: linear-gradient(
-        135deg,
-        rgb(43, 43, 96),
-        rgb(13, 13, 40)
-    );
-    border-radius: 18px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+nav img {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #40FFDA;
+    transition: transform 0.3s;
 }
 
-/* ===== Main Heading ===== */
-.grid section h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
-    color: white;
+nav img:hover {
+    transform: scale(1.1);
 }
 
-/* ===== Sub Heading ===== */
-.grid section h4 {
-    font-size: 18px;
-    font-weight: normal;
-    margin-bottom: 20px;
-    color: #ddd;
-}
-
-/* ===== Paragraphs ===== */
-.grid section p {
-    font-size: 15px;
-    line-height: 1.7;
-    color: #ccc;
-    margin-bottom: 12px;
-}
-
-/* ===== Links (CTA Buttons) ===== */
-.grid section a {
-    display: inline-block;
-    margin: 12px 8px 0;
-    padding: 12px 22px;
-    border-radius: 25px;
-    background-color: rgb(64, 255, 218);
-    color: rgb(2, 2, 33);
+nav a {
+    color: #fff;
     text-decoration: none;
-    font-weight: bold;
-    transition: transform 0.15s ease, opacity 0.2s ease;
+    font-weight: 600;
+    padding: 5px 8px;
+    border-radius: 4px;
+    transition: color 0.3s;
 }
 
-/* Secondary button style */
-.grid section a:nth-of-type(2),
-.grid section a:nth-of-type(3) {
+nav a:hover {
+    color: #40FFDA;
+}
+nav a.active {
+            background-color: #40FFDA;
+            color: #010123;
+}
+
+nav .nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.dark-toggle {
+    cursor: pointer;
+    border: none;
     background-color: transparent;
-    border: 2px solid rgb(64, 255, 218);
-    color: rgb(64, 255, 218);
+    color: #40FFDA;
+    font-size: 18px;
+    transition: transform 0.3s, color 0.3s;
 }
 
-/* Hover effects */
-.grid section a:hover {
-    transform: translateY(-3px);
-    opacity: 0.9;
+.dark-toggle:hover {
+    transform: scale(1.1);
+    color: #fff;
 }
 
-/* ===== Responsive ===== */
-@media (max-width: 600px) {
-    .grid section {
-        padding: 25px;
-    }
-
-    .grid section h1 {
-        font-size: 24px;
-    }
+/* ===== GRID SECTION ===== */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr; /* single column */
+    gap: 15px; /* space between items */
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 30px;
+    text-align: left;
+    border: 2px solid #40FFDA; /* frame around section */
+    border-radius: 12px;
+    background-color: rgba(13, 13, 40, 0.8); /* slight dark background for light mode */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
-       nav {
-         padding: 10px;
-         background-color: rgb(43, 43, 96);
-         margin: 10px;
-         display: flex;
-         align-items: left; /* vertically center links and logo */
-         justify-content: left; /* center nav links horizontally */
-         gap: 15px; /* space between links */
-        }
+/* Default text colors (light mode) */
+.grid h1,
+.grid h4,
+.grid p {
+    color: #e0e0e0;
+}
 
-        nav a {
-          margin: 4px;
-          text-decoration: none;
-          color: white;
-          font-weight: bold;
-          padding: 5px 10px;
-          border-radius: 4px;
-        }
-        p {
-            padding: 0%;
-            border: 10px;
-            border-radius: 0%;
-            
-        }
+/* Links color (light mode) */
+.grid a {
+    color: #40FFDA; /* different from text */
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+}
 
-    
+.grid a:hover {
+    color: #fff; /* highlight on hover */
+}
+
+/* Dark mode adjustments */
+body.dark-mode .grid {
+    background-color: #e0e0e0;
+    border-color: #010123;
+}
+
+body.dark-mode .grid h1,
+body.dark-mode .grid h4,
+body.dark-mode .grid p {
+    color: #010123;
+}
+
+/* Links in dark mode */
+body.dark-mode .grid a {
+    color: #1a73e8; /* different from text in dark mode */
+}
+
+body.dark-mode .grid a:hover {
+    color: #010123; /* hover highlight */
+}
+
+/* Typography */
+.grid h1 {
+    font-size: 2em;
+    margin: 0;
+}
+
+.grid h4 {
+    font-size: 1.2em;
+    margin: 0;
+}
+
+.grid p {
+    font-size: 1em;
+    line-height: 1.6;
+    margin: 0;
+}
+
 
 footer {
-      margin-top: 40px;
-    padding: 20px;
-    background-color: rgb(43, 43, 96);
-    color: white;
+    margin-top: 60px;
+    padding: 25px;
+    background: linear-gradient(135deg, #2b2b60, #10102a);
+    color: #fff;
     font-size: 14px;
-    border-radius: 8px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 -6px 15px rgba(0,0,0,0.3);
 }
-img {
-    height: 40px;
-    width: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: left;
-    object-fit: cover;
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .grid h1 {
+        font-size: 32px;
+    }
+    .grid h4 {
+        font-size: 20px;
+    }
+    .grid p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    nav .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid h1 {
+        font-size: 26px;
+    }
+    .grid h4 {
+        font-size: 18px;
+    }
+    .grid p {
+        font-size: 14px;
+    }
 }

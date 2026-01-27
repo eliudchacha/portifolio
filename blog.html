@@ -1,89 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="js/script.js" defer></script>
-    <style>
-       body {
-        background-color: rgb(2, 2, 33);
-        color: white;
-        text-align: center;
-       }
-       nav {
-         padding: 10px;
-         background-color: rgb(43, 43, 96);
-         margin: 10px;
-         display: flex;
-         align-items: left; /* vertically center links and logo */
-         justify-content: left; /* center nav links horizontally */
-         gap: 15px; /* space between links */
-        }
-        .blog section{
-            display: grid;
-            place-content: center;
-            background-color: rgb(43, 43, 96);
-            width: 60%;
-            margin: auto;
-            padding: 10px;
-            border-radius: 10px;
-        }
-
-        nav a {
-          margin: 4px;
-          text-decoration: none;
-          color: white;
-          font-weight: bold;
-          padding: 5px 10px;
-          border-radius: 4px;
-        }
-
-        nav a.active {
-           text-decoration: none;
-            background-color: rgb(64, 255, 218);
-            color: rgb(2, 2, 33);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog - Eliud Waryoba</title>
+<script src="script.js"></script>
+<style>
+/* ===== BODY ===== */
+body.blog {
+    background-color: #010123;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
 }
-footer {
-    margin-top: 40px;
-    padding: 20px;
-    background-color: rgb(43, 43, 96);
-    color: white;
-    font-size: 14px;
-    border-radius: 8px;
+
+body.dark-mode {
+    background-color: #f5f5f5;
+    color: #111;
 }
-img {
-    height: 40px;
-    width: 40px;
-    border-radius: 50%;
+
+/* ===== NAVIGATION ===== */
+nav {
     display: flex;
     align-items: center;
-    justify-content: center;
-object-fit: cover;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #2b2b60, #1a1a3f);
+    border-radius: 10px;
+    margin: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    transition: background 0.3s;
 }
-    </style>
+
+nav img {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #40FFDA;
+    transition: transform 0.3s;
+}
+
+nav img:hover {
+    transform: scale(1.1);
+}
+
+nav .nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #fff; /* links stay white in dark/light mode */
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+nav a:hover {
+    background-color: rgba(64,255,218,0.15);
+    color: #40FFDA;
+}
+
+nav a.active {
+    background-color: #40FFDA;
+    color: #010123;
+}
+
+.dark-toggle {
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    color: #40FFDA;
+    font-size: 18px;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.dark-toggle:hover {
+    transform: scale(1.1);
+    color: #fff;
+}
+
+/* ===== BLOG CONTENT ===== */
+.blog {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin: 60px 20px;
+}
+
+.blog section {
+    display: grid;
+    place-content: center;
+    background-color: #0d0d28;
+    border-radius: 16px;
+    padding: 25px;
+    max-width: 800px;
+    margin: auto;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    transition: background 0.3s, color 0.3s;
+    text-align: center;
+}
+
+body.dark-mode .blog section {
+    background-color: #fff;
+    color: #111;
+}
+
+.blog section h2 {
+    color: #40FFDA;
+    margin-bottom: 15px;
+}
+
+body.dark-mode .blog section h2 {
+    color: #010123;
+}
+
+.blog section h4 {
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+body.dark-mode .blog section h4 {
+    color: #111;
+}
+
+.blog section p {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+body.dark-mode .blog section p {
+    color: #333;
+}
+
+.blog section img {
+    max-width: 250px;
+    border-radius: 12px;
+    border: 2px solid #40FFDA;
+    margin: 10px auto;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.blog section img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(64,255,218,0.5);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    margin-top: 60px;
+    padding: 25px;
+    background: linear-gradient(135deg, #2b2b60, #10102a);
+    color: #fff;
+    font-size: 14px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 -6px 15px rgba(0,0,0,0.3);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .blog section {
+        width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .blog section img {
+        max-width: 180px;
+    }
+
+    .blog section h2 {
+        font-size: 20px;
+    }
+
+    .blog section h4 {
+        font-size: 16px;
+    }
+
+    .blog section p {
+        font-size: 14px;
+    }
+}
+</style>
 </head>
-<body >
-    <header>
-    <nav>
-        <img src="eliud.jpeg" alt="logo">
+<body class="blog">
+<header>
+<nav>
+    <img src="images/eliud.jpeg" alt="logo">
+    <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="portifolio.html">Portfolio</a>
         <a href="about.html">About</a>
-        <a href="blog.html">Blog</a>
+        <a href="blog.html" class="active">Blog</a>
         <a href="contact.html">Contact</a>
-    </nav>
-    </header>
-    <div class="blog">
-    <section >
-
-        <h2>welcome to my blog</h2>
-        <h4>why i choose cybersecurity?</h4>
-        <p>Cyber security is more than just my career but it is my passion, since i like solving problems within the society, making digital enviroment safe from threats like malware and also building a secure system.</p>
-    </section>
     </div>
-     <footer>
-        <p>&copy; 2026 Eliud waryoba</p>
-    </footer>
+    <button class="dark-toggle">🌙</button>
+</nav>
+</header>
+
+<div class="blog">
+    <section>
+        <h2>Welcome to my Blog</h2>
+        <h4>Why I chose Cybersecurity?</h4>
+        <img src="images/cybersecurity.jpg" alt="Cybersecurity Post">
+        <p>Cybersecurity is more than just my career; it is my passion. I love solving problems, making digital environments safe from threats like malware, and building secure systems.</p>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2026 Eliud Waryoba | All rights reserved.</p>
+</footer>
+
 </body>
 </html>

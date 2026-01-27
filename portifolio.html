@@ -3,175 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="js/script.js" defer></script>
+    <title>Portfolio</title>
+    <script src="script.js"></script>
     <style>
-        body {
-            background-color: rgb(2, 2, 33);
-            color: white;
-            text-align: center;
+        /* ===== BODY ===== */
+        body.portfolio {
+            background-color: #010123;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
         }
+
+        body.dark-mode {
+            background-color: #f5f5f5;
+            color: #111;
+        }
+
+        body.dark-mode nav,
+        body.dark-mode footer {
+            background-color: #e0e0e0;
+            color: #111;
+        }
+
+        body.dark-mode .project-card {
+            background-color: #fff;
+            color: #111;
+        }
+
+        /* ===== NAVIGATION ===== */
         nav {
-    padding: 10px;
-    background-color: rgb(43, 43, 96);
-    margin: 10px;
-    display: flex;
-    align-items: left; /* vertically center links and logo */
-    justify-content: left; /* center nav links horizontally */
-    gap: 15px; /* space between links */
-}
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #2b2b60, #1a1a3f);
+            border-radius: 10px;
+            margin: 20px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+            transition: background 0.3s;
+        }
 
-nav a {
-    margin: 4px;
-    text-decoration: none;
-    color: white;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 4px;
-}
-.grid section{
-    display: grid;
-    grid-template-columns: auto;
-    width: 50%;
-    background-color: rgb(43, 43, 96);
-    margin:auto;
-    gap: 20px;
-    padding: 10px;
-    border-radius: 20px
-}
-/* ===== Portfolio Grid Wrapper ===== */
-.grid {
-    display: flex;
-    justify-content: center;
-    margin: 40px 0;
-}
+        nav img {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #40FFDA;
+            transition: transform 0.3s;
+        }
 
-/* ===== Portfolio Section Card ===== */
-.grid section {
-    background-color: rgb(43, 43, 96);
-    width: 100%;
-    max-width: 900px;
-    padding: 30px;
-    border-radius: 14px;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
-}
-.grid section h2 {
-    text-align: center;
-    color: rgb(64, 255, 218);
-    margin-bottom: 10px;
-    text-decoration: none;
-}
+        nav img:hover {
+            transform: scale(1.1);
+        }
 
+        nav .nav-links {
+            display: flex;
+            gap: 20px;
+        }
 
-.grid section > p {
-    text-align: center;
-    color: #ddd;
-    margin-bottom: 30px;
-    font-size: 15px;
-}
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
 
+        nav a:hover {
+            background-color: rgba(64,255,218,0.15);
+            color: #40FFDA;
+        }
 
-.grid section {
-    display: grid;
-    gap: 20px;
-}
+        nav a.active {
+            background-color: #40FFDA;
+            color: #010123;
+        }
 
-.projects {
-    background-color: rgb(13, 13, 40);
-    padding: 20px;
-    border-radius: 12px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
+        .dark-toggle {
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+            color: #40FFDA;
+            font-size: 18px;
+            transition: transform 0.3s, color 0.3s;
+        }
 
+        .dark-toggle:hover {
+            transform: scale(1.1);
+            color: #fff;
+        }
 
-.projects:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-}
+        /* ===== PROJECTS CONTAINER ===== */
+        .projects-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 60px 20px;
+        }
 
+        /* ===== EACH PROJECT CARD ===== */
+        .project-card {
+            background-color: #0d0d28;
+            border-radius: 16px;
+            padding: 25px;
+            flex: 1 1 48%; /* 50% width approximately */
+            max-width: 48%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
 
-.projects h4 {
-    margin-bottom: 8px;
-    color: white;
-    text-transform: capitalize;
-}
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+        }
 
-.projects p {
-    color: #ccc;
-    font-size: 14px;
-    line-height: 1.6;
-}
+        .project-card h4 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
 
-/* ===== Responsive (Desktop → Grid) ===== */
-@media (min-width: 768px) {
-    .grid section {
-        grid-template-columns: repeat(3, 1fr);
-    }
+        body.dark-mode .project-card h4 {
+            color: #111;
+        }
 
+        .project-card p {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.6;
+        }
 
-    .grid section h2,
-    .grid section > p {
-        grid-column: 1 / -1;
-    }
-}
+        body.dark-mode .project-card p {
+            color: #333;
+        }
 
+        .project-card img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 12px;
+            border: 2px solid #40FFDA;
+            margin: 10px auto;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
 
+        .project-card img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(64,255,218,0.5);
+        }
 
-nav a.active {
-    text-decoration: none;
-    background-color: white;
-    color: rgb(2, 2, 33);
-}
-footer {
-    margin-top: 40px;
-    padding: 20px;
-    background-color: rgb(43, 43, 96);
-    color: white;
-    font-size: 14px;
-    border-radius: 8px;
-}
-img {
-    height: 40px;
-    width: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: left;
-    justify-content: left;
-    object-fit: cover;
-}
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: 60px;
+            padding: 25px;
+            background: linear-gradient(135deg, #2b2b60, #10102a);
+            color: #fff;
+            font-size: 14px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 -6px 15px rgba(0,0,0,0.3);
+            flex-shrink: 0%;
+            width: 100%;
+        }
 
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+
+            .projects-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .project-card {
+                flex: 1 1 90%;
+                max-width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .project-card h4 {
+                font-size: 18px;
+            }
+
+            .project-card p {
+                font-size: 13px;
+            }
+
+            .project-card img {
+                max-width: 180px;
+            }
+        }
     </style>
 </head>
-<body class="portifolio">
+<body class="portfolio">
     <header>
-    <nav>
-        <img src="eliud.jpeg" alt="logo">
-        <a href="index.html">Home</a>
-       <a href="portifolio.html">Portfolio</a>
-        <a href="about.html">About</a>
-        <a href="blog.html">Blog</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-</header>
-<div class="grid">
-    <section >
-        <h2><u>Portifolio</u></h2>
-        <p>Here you can explore detailed information about my projects, different labs and experiences.</p>
-        <div class="projects">        <h4>cyber security projects</h4>
-        <p>Hand-on tryhackme,hackthebox and packet tracer labs focusing on networking ,vulnerabilities and penetration testing.</p>
+        <nav>
+            <img src="images/eliud.jpeg" alt="logo">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="portifolio.html" class="active">Portfolio</a>
+                <a href="about.html">About</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <button class="dark-toggle">🌙</button>
+        </nav>
+    </header>
+
+    <div class="projects-container">
+        <div class="project-card">
+            <h4>Cyber Security Projects</h4>
+            <img src="images/cybersecurity.jpg" alt="Cyber Security">
+            <p>Hands-on TryHackMe, HackTheBox and Packet Tracer labs focusing on networking, vulnerabilities, and penetration testing.</p>
         </div>
-        <div class="projects">
-        <h4>Programming projects</h4>
-        <p>small projects in python, c, html, javascript and css including network script, security exercises and personal portifolio</p>
+
+        <div class="project-card">
+            <h4>Programming Projects</h4>
+            <img src="images/programming.jpg" alt="Programming">
+            <p>Small projects in Python, C, HTML, JavaScript, and CSS including network scripts, security exercises, and personal portfolio.</p>
         </div>
-        <div class="projects">
-        <h4>database projects</h4>
-        <p>projects involving database design, management, and security using mysql, sqlite and postgresql.</p>
+
+        <div class="project-card">
+            <h4>Database Projects</h4>
+            <img src="images/database.webp" alt="Database">
+            <p>Projects involving database design, management, and security using MySQL, SQLite, and PostgreSQL.</p>
         </div>
-    </section>
-</div>
-     <footer>
-        <p>&copy; 2026 Eliud waryoba</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Eliud Waryoba | All rights reserved.</p>
     </footer>
 </body>
 </html>

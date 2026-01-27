@@ -1,125 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="js/script.js" defer></script>
-    <style>
-        body {
-            background-color: rgb(2, 2, 33);
-            color: white;
-            text-align: center;
-        }
-        nav {
-    padding: 10px;
-    background-color: rgb(43, 43, 96);
-    margin: 10px;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - Eliud Waryoba</title>
+<script src="script.js"></script>
+<style>
+body.about {
+    background-color: #010123;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+    background-color: #f5f5f5;
+    color: #111;
+}
+
+
+nav {
     display: flex;
-    align-items: left; /* vertically center links and logo */
-    justify-content: left; /* center nav links horizontally */
-    gap: 15px; /* space between links */
-}
-.grid{
-    display: grid;
-    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #2b2b60, #1a1a3f);
+    border-radius: 10px;
     margin: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
 }
- section{
-    display: grid;
-    place-items: center;
-    background-color: rgb(43, 43, 96);
- }
+
+nav img {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #40FFDA;
+    transition: transform 0.3s;
+}
+
+nav img:hover {
+    transform: scale(1.1);
+}
+
+nav .nav-links {
+    display: flex;
+    gap: 20px;
+}
+
 nav a {
-    margin: 4px;
+    color: #fff;
     text-decoration: none;
-    color: white;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 4px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: all 0.3s;
 }
-.skills section, .education section, .about section{
-    text-align: left;
-    display: grid;
-    place-items: center;
-    background-color: rgb(43, 43, 96);
-    width: 50%;
-    margin: auto;
-    padding: 10px;
-    border-radius: 20px;
+
+body.dark-mode nav a {
+    color: #111;
+}
+
+nav a:hover {
+    background-color: rgba(64,255,218,0.15);
+    color: #40FFDA;
 }
 
 nav a.active {
-    text-decoration: none;
-    background-color: rgb(64, 255, 218);
-    color: rgb(2, 2, 33);
+    background-color: #40FFDA;
+    color: #010123;
 }
-footer {
-    margin-top: 40px;
-    padding: 20px;
-    background-color: rgb(43, 43, 96);
-    color: white;
-    font-size: 14px;
-    border-radius: 8px;
+
+.dark-toggle {
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    color: #40FFDA;
+    font-size: 18px;
+    transition: transform 0.3s, color 0.3s;
 }
-img {
-    height: 40px;
-    width: 40px;
-    border-radius: 50%;
+
+.dark-toggle:hover {
+    transform: scale(1.1);
+    color: #fff;
+}
+
+.cards-container {
     display: flex;
-    align-items: left;
-    object-fit: cover;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: 60px 20px;
 }
-    </style>
+
+.card {
+    background: linear-gradient(145deg, #2b2b60, #10102a);
+    border-radius: 20px;
+    padding: 30px;
+    flex: 1 1 45%;
+    max-width: 45%;
+    text-align: left;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    transition: transform 0.4s, box-shadow 0.4s, background 0.3s, color 0.3s;
+}
+
+body.dark-mode .card {
+    background: #fff;
+    color: #111;
+}
+
+.card h2, .card h3, .card p, .card li {
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    color: #40FFDA;
+}
+
+body.dark-mode .card h2 {
+    color: #010123;
+}
+
+.card h3 {
+    color: #fff;
+}
+
+body.dark-mode .card h3 {
+    color: #111;
+}
+
+.card p, .card li {
+    color: #ccc;
+}
+
+body.dark-mode .card p,
+body.dark-mode .card li {
+    color: #333;
+}
+
+.card ul {
+    padding-left: 20px;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 25px;
+    background: linear-gradient(135deg, #2b2b60, #10102a);
+    color: #fff;
+    font-size: 14px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 -6px 15px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 1024px) {
+    .card {
+        flex: 1 1 90%;
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
 </head>
 <body class="about">
-    <header>
-    <nav>
-        <img src="eliud.jpeg" alt="logo">
+<header>
+<nav>
+    <img src="images/eliud.jpeg" alt="logo">
+    <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="portifolio.html">Portfolio</a>
-        <a href="about.html">About</a>
+        <a href="about.html" class="active">About</a>
         <a href="blog.html">Blog</a>
         <a href="contact.html">Contact</a>
-    </nav>
+    </div>
+    <button class="dark-toggle">🌙</button>
+</nav>
 </header>
- <div class="grid">
-    <div class="about">
-    <section>
-        <h2>About me</h2>
-        <p>My name is Eliud waryoba.i am motivated to learn cyber security when i was at high school and decided to persue this career,since i like exploring digital environments</p>
-        <p>i'm always passionate about learning and applying new skills in the field of cyber security</p>
-        <p>My dream and goals is to become a skilled cybersecurity professional that will help protect digital environments and contribute to a safer online world</p>
-    </section>
+
+<div class="cards-container">
+    <div class="card">
+        <h3>About Me</h3>
+        <p>My name is Eliud Waryoba. I got interested in cyber security in high school and decided to pursue this career. I love exploring digital environments.</p>
+        <p>I'm passionate about learning and applying new skills in cyber security.</p>
+        <p>My dream is to become a skilled cybersecurity professional, protecting digital environments and contributing to a safer online world.</p>
     </div>
-    
-    <div class="education">
-      <section>
-        <h3>Educational background</h3>
+
+    <div class="card">
+        <h3>Educational Background</h3>
         <ul>
-            <li>Currently persueing bachelor degree in cyber security </li>
-            <li>Completed high school education with a focus on computer science and mathematics</li>
+            <li>Currently pursuing a bachelor’s degree in Cyber Security</li>
+            <li>Completed high school with a focus on computer science and mathematics</li>
         </ul>
-      </section>
     </div>
-    
-    <div class="skills">
 
-    <section>
-        <p><strong>skills:</strong></p>
-
+    <div class="card">
+        <h3>Skills</h3>
         <ul>
-            <li>HTML, CSS, javascript, python, and C languages</li>
+            <li>HTML, CSS, JavaScript, Python, and C</li>
             <li>Networking fundamentals and protocols</li>
             <li>Cyber security principles and practices</li>
-            <li>database design and management</li>
+            <li>Database design and management</li>
         </ul>
-    </section>
-     </div>
- </div>
-    
-     <footer>
-        <p>&copy; 2026 Eliud waryoba</p>
-    </footer>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Eliud Waryoba | All rights reserved.</p>
+</footer>
 </body>
 </html>
